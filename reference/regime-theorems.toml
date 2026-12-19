@@ -1257,3 +1257,113 @@ lean_symbol = "SE.IdentityRegimes.derivedVerdict_cells"
 source_module = "SE.IdentityRegimes.Reference.DerivedMatrix"
 status = "proved"
 description = "The derived verdicts of the six modeled cells."
+
+[theorem.not_rowSeparating_of_agree]
+order = 125
+id = "not_rowSeparating_of_agree"
+cite_id = "SEIR.THM.NOT_ROW_SEPARATING_OF_AGREE"
+name = "not_rowSeparating_of_agree"
+lean_symbol = "SE.IdentityRegimes.not_rowSeparating_of_agree"
+source_module = "SE.IdentityRegimes.Transform.Discrimination"
+status = "proved"
+description = "Two distinct profiles that agree on every transformation in a set show that the set does not separate the rows."
+
+[theorem.not_identitySeparating_of_agree]
+order = 126
+id = "not_identitySeparating_of_agree"
+cite_id = "SEIR.THM.NOT_IDENTITY_SEPARATING_OF_AGREE"
+name = "not_identitySeparating_of_agree"
+lean_symbol = "SE.IdentityRegimes.not_identitySeparating_of_agree"
+source_module = "SE.IdentityRegimes.Transform.Discrimination"
+status = "proved"
+description = "Two profiles with different preserving sets that agree in preservation on every transformation in a set show that the set does not separate the preserving sets."
+
+[theorem.rowSeparating_needs_BF_SE]
+order = 127
+id = "rowSeparating_needs_BF_SE"
+cite_id = "SEIR.THM.ROW_SEPARATING_NEEDS_BF_SE"
+name = "rowSeparating_needs_BF_SE"
+lean_symbol = "SE.IdentityRegimes.rowSeparating_needs_BF_SE"
+source_module = "SE.IdentityRegimes.Transform.Discrimination"
+status = "proved"
+description = "Every row-separating set contains BF and SE: OBL and NOR-C differ only at BF, and ENR-I and NOR-C differ only at SE."
+
+[theorem.rowSeparating_BF_SE_RC_RF]
+order = 128
+id = "rowSeparating_BF_SE_RC_RF"
+cite_id = "SEIR.THM.ROW_SEPARATING_BF_SE_RC_RF"
+name = "rowSeparating_BF_SE_RC_RF"
+lean_symbol = "SE.IdentityRegimes.rowSeparating_BF_SE_RC_RF"
+source_module = "SE.IdentityRegimes.Transform.Discrimination"
+status = "proved"
+description = "The four transformations BF, SE, RC, and RF separate the rows."
+
+[theorem.rowSeparating_BF_SE_RC_AD]
+order = 129
+id = "rowSeparating_BF_SE_RC_AD"
+cite_id = "SEIR.THM.ROW_SEPARATING_BF_SE_RC_AD"
+name = "rowSeparating_BF_SE_RC_AD"
+lean_symbol = "SE.IdentityRegimes.rowSeparating_BF_SE_RC_AD"
+source_module = "SE.IdentityRegimes.Transform.Discrimination"
+status = "proved"
+description = "The four transformations BF, SE, RC, and AD separate the rows."
+
+[theorem.not_rowSeparating_three]
+order = 130
+id = "not_rowSeparating_three"
+cite_id = "SEIR.THM.NOT_ROW_SEPARATING_THREE"
+name = "not_rowSeparating_three"
+lean_symbol = "SE.IdentityRegimes.not_rowSeparating_three"
+source_module = "SE.IdentityRegimes.Transform.Discrimination"
+status = "proved"
+description = "No set of at most three transformations separates the rows. The six transformations used in the proof of noncollapse_all_pairs include two that are redundant."
+
+[theorem.identitySeparating_needs_BF_SE_AD]
+order = 131
+id = "identitySeparating_needs_BF_SE_AD"
+cite_id = "SEIR.THM.IDENTITY_SEPARATING_NEEDS_BF_SE_AD"
+name = "identitySeparating_needs_BF_SE_AD"
+lean_symbol = "SE.IdentityRegimes.identitySeparating_needs_BF_SE_AD"
+source_module = "SE.IdentityRegimes.Transform.Discrimination"
+status = "proved"
+description = "Every identity-separating set contains BF, SE, and AD."
+
+[theorem.identitySeparating_BF_SE_AD_of]
+order = 132
+id = "identitySeparating_BF_SE_AD_of"
+cite_id = "SEIR.THM.IDENTITY_SEPARATING_BF_SE_AD_OF"
+name = "identitySeparating_BF_SE_AD_of"
+lean_symbol = "SE.IdentityRegimes.identitySeparating_BF_SE_AD_of"
+source_module = "SE.IdentityRegimes.Transform.Discrimination"
+status = "proved"
+description = "BF, SE, and AD together with any one of AN, PV, or RC separate the preserving sets."
+
+[theorem.not_identitySeparating_three]
+order = 133
+id = "not_identitySeparating_three"
+cite_id = "SEIR.THM.NOT_IDENTITY_SEPARATING_THREE"
+name = "not_identitySeparating_three"
+lean_symbol = "SE.IdentityRegimes.not_identitySeparating_three"
+source_module = "SE.IdentityRegimes.Transform.Discrimination"
+status = "proved"
+description = "No set of at most three transformations separates the preserving sets."
+
+[theorem.rowSeparating_not_identitySeparating]
+order = 134
+id = "rowSeparating_not_identitySeparating"
+cite_id = "SEIR.THM.ROW_SEPARATING_NOT_IDENTITY_SEPARATING"
+name = "rowSeparating_not_identitySeparating"
+lean_symbol = "SE.IdentityRegimes.rowSeparating_not_identitySeparating"
+source_module = "SE.IdentityRegimes.Transform.Discrimination"
+status = "proved"
+description = "A row-separating set need not separate the preserving sets: BF, SE, RC, and RF tell OCC from ENR-I only by a difference between IGN and BRK, which preservation does not see."
+
+[theorem.identitySeparating_not_rowSeparating]
+order = 135
+id = "identitySeparating_not_rowSeparating"
+cite_id = "SEIR.THM.IDENTITY_SEPARATING_NOT_ROW_SEPARATING"
+name = "identitySeparating_not_rowSeparating"
+lean_symbol = "SE.IdentityRegimes.identitySeparating_not_rowSeparating"
+source_module = "SE.IdentityRegimes.Transform.Discrimination"
+status = "proved"
+description = "An identity-separating set need not separate the rows: BF, SE, AD, and AN do not tell CTX-S from NOR-S, whose preserving sets are equal."

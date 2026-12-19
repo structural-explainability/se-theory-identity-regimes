@@ -1,0 +1,108 @@
+schema = "se-alloy-scenario-1"
+id = "discriminating-transformations"
+question = "Which sets of transformations suffice to tell the nine regime profiles apart, at the level of classification rows and at the level of generated identity relations; what is the smallest such set at each level, and which transformations does every such set need?"
+lean = [
+    "SEIR.DEF.CLASSIFICATION_MATRIX",
+    "SEIR.DEF.NONCOLLAPSING",
+    "SEIR.THM.NONCOLLAPSE_ALL_PAIRS",
+    "SEIR.THM.CLASSIFICATION_PATTERN_UNIQUE",
+    "SEIR.THM.IDENTITY_NONCOLLAPSING_FREE_IFF",
+    "SEIR.THM.IDENTITY_REL_OBL_EQ_NOR_C",
+    "SEIR.THM.IDENTITY_REL_CTX_S_EQ_NOR_S",
+    "SEIR.DEF.ROW_SEPARATING",
+    "SEIR.DEF.IDENTITY_SEPARATING",
+    "SEIR.THM.ROW_SEPARATING_NEEDS_BF_SE",
+    "SEIR.THM.NOT_ROW_SEPARATING_THREE",
+    "SEIR.THM.IDENTITY_SEPARATING_NEEDS_BF_SE_AD",
+    "SEIR.THM.NOT_IDENTITY_SEPARATING_THREE",
+    "SEIR.THM.ROW_SEPARATING_NOT_IDENTITY_SEPARATING",
+    "SEIR.THM.IDENTITY_SEPARATING_NOT_ROW_SEPARATING",
+]
+model = "../discriminating_transformations.als"
+limitations = "Row separation uses the three-valued canonical matrix, with the N/A to IGN convention of Transform/Core.lean. Identity separation compares preserving sets, which determine the generated identity relation on free dynamics (SEIR.THM.IDENTITY_NONCOLLAPSING_FREE_IFF); on other dynamics fewer distinctions may survive. The matrix block is generated from the Lean source by generate_matrix.py. Expected outcomes were predicted by hand from the matrix before the first run. The checks quantify over every set of the 10 transformations, so within this encoding they are exhaustive, not bounded samples."
+
+# === Row level: the nine classification rows ===
+
+[[command]]
+label = "RowSeparating_3"
+kind = "run"
+scope = "for 5 int"
+expected = "no-instance"
+
+[[command]]
+label = "RowSeparating_4"
+kind = "run"
+scope = "for 5 int"
+expected = "instance-found"
+
+[[command]]
+label = "RowMinimumSets"
+kind = "check"
+scope = "for 5 int"
+expected = "no-counterexample"
+note = "The only four-element row-separating sets are {BF, SE, RC, RF} and {BF, SE, RC, AD}."
+
+[[command]]
+label = "RowNeedsBF_SE"
+kind = "check"
+scope = "for 5 int"
+expected = "no-counterexample"
+note = "OBL and NOR-C differ only at BF; ENR-I and NOR-C differ only at SE."
+
+[[command]]
+label = "RowNeedsRC"
+kind = "check"
+scope = "for 5 int"
+expected = "counterexample-found"
+note = "Negative control: RA with AN or PV can stand in for RC, at the cost of a fifth column."
+
+# === Identity level: the seven preserving sets ===
+
+[[command]]
+label = "IdentitySeparating_3"
+kind = "run"
+scope = "for 5 int"
+expected = "no-instance"
+
+[[command]]
+label = "IdentitySeparating_4"
+kind = "run"
+scope = "for 5 int"
+expected = "instance-found"
+
+[[command]]
+label = "IdentityMinimumSets"
+kind = "check"
+scope = "for 5 int"
+expected = "no-counterexample"
+note = "The only four-element identity-separating sets are {BF, SE, AD} with one of AN, PV, or RC."
+
+[[command]]
+label = "IdentityNeedsBF_SE_AD"
+kind = "check"
+scope = "for 5 int"
+expected = "no-counterexample"
+note = "ENR-L and ENR-I preserving sets differ only at BF; OBL and ENR-I only at SE; OCC and ENR-I only at AD."
+
+# === The two levels compared ===
+
+[[command]]
+label = "RowSeparatingImpliesIdentitySeparating"
+kind = "check"
+scope = "for 5 int"
+expected = "counterexample-found"
+note = "{BF, SE, RC, RF} separates the rows using BF's BRK/IGN difference between OCC and ENR-I, which the preserving sets do not see."
+
+[[command]]
+label = "IdentitySeparatingImpliesRowSeparating"
+kind = "check"
+scope = "for 5 int"
+expected = "counterexample-found"
+note = "{BF, SE, AD, AN} separates the preserving sets but not CTX-S from NOR-S, whose preserving sets are equal."
+
+[[command]]
+label = "LeanProofColumnsSeparateRows"
+kind = "run"
+scope = "for 5 int"
+expected = "instance-found"
+note = "The six columns used in the proof of noncollapse_all_pairs separate the rows; two of them are redundant."

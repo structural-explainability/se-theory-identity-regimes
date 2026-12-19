@@ -8,6 +8,7 @@ module -- shake: keep-all
 public import SETest.IdentityRegimes.Export
 public import SETest.IdentityRegimes.Import
 public import SETest.IdentityRegimes.Model.ScopeToy
+public import SETest.IdentityRegimes.Discrimination
 
 /-!
 # Identity Regimes Tests

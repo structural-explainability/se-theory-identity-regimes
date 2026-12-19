@@ -26,6 +26,7 @@ public import SE.IdentityRegimes.Transform.LowerBound
 public import SE.IdentityRegimes.Transform.PersistenceBridge
 public import SE.IdentityRegimes.Transform.Effect
 public import SE.IdentityRegimes.Transform.StepIdentity
+public import SE.IdentityRegimes.Transform.Discrimination
 
 public import SE.IdentityRegimes.Reference.Core
 public import SE.IdentityRegimes.Reference.ClassificationMatrix

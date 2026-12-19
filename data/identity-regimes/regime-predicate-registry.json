@@ -221,6 +221,33 @@
       "lean_symbol": "SE.IdentityRegimes.Model.Fork.SameObject",
       "source_module": "SE.IdentityRegimes.Model.Fork",
       "description": "Warrant that a continuation is the same object as the original."
+    },
+    {
+      "order": 25,
+      "id": "RowSeparating",
+      "cite_id": "SEIR.DEF.ROW_SEPARATING",
+      "name": "Row-separating",
+      "lean_symbol": "SE.IdentityRegimes.RowSeparating",
+      "source_module": "SE.IdentityRegimes.Transform.Discrimination",
+      "description": "A set of transformations separates the classification rows: every two distinct profiles differ in the canonical matrix on some transformation in the set."
+    },
+    {
+      "order": 26,
+      "id": "prsCell",
+      "cite_id": "SEIR.DEF.PRS_CELL",
+      "name": "Preserving cell",
+      "lean_symbol": "SE.IdentityRegimes.prsCell",
+      "source_module": "SE.IdentityRegimes.Transform.Discrimination",
+      "description": "Whether the canonical matrix classifies a transformation as preserving under a profile."
+    },
+    {
+      "order": 27,
+      "id": "IdentitySeparating",
+      "cite_id": "SEIR.DEF.IDENTITY_SEPARATING",
+      "name": "Identity-separating",
+      "lean_symbol": "SE.IdentityRegimes.IdentitySeparating",
+      "source_module": "SE.IdentityRegimes.Transform.Discrimination",
+      "description": "A set of transformations separates the preserving sets: every two profiles with different preserving sets differ in preservation on some transformation in the set. On free dynamics, preserving sets determine the generated identity relation."
     }
   ]
 }

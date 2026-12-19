@@ -11,6 +11,29 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Highlights
+
+- **Four transformations tell the profiles apart, but not the same four.**
+  Separating the nine classification rows needs four transformations, always
+  including BF and SE; separating the seven identity relations also needs
+  four, always including BF, SE, and AD. Neither kind of separation implies
+  the other, proved in Lean. Two of the six witnesses used for
+  `noncollapse_all_pairs` are redundant.
+
+### Added
+
+- `SE.IdentityRegimes.Transform.Discrimination`: `RowSeparating`,
+  `IdentitySeparating`, the transformations every separating set needs, the
+  four-element separating sets, and that no three transformations suffice at
+  either level.
+- `SETest.IdentityRegimes.Discrimination`.
+- **Alloy model** (`src/se_theory_identity_regimes/models/alloy/`):
+  `discriminating_transformations.als` checks separation over every set of
+  transformations and identifies the only minimum sets at each level.
+  `generate_matrix.py` writes its matrix data from the Lean source. Checked by
+  `se-formal-model-kit-java`.
+- `ci-formal-models.yml`: checks the Alloy scenarios on push and pull request.
+
 ### Changed
 
 - Updated supporting files.
