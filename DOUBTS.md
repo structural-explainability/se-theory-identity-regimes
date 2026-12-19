@@ -1,8 +1,9 @@
 # Research Doubts and Open Questions
 
 This document records the current research assessment,
-known limitations, unresolved questions, and safeguards
-against overclaiming for this theory.
+known limitations, and unresolved questions for this theory.
+Standing rules against overclaiming are recorded in
+[DECISIONS.md](./DECISIONS.md).
 
 For the three research criteria, doubt classifications,
 status definitions, and procedures, see the
@@ -160,82 +161,10 @@ whether its assumptions are satisfied.
 These questions concern the connection
 between a formal theorem and the scientific claim made about it.
 A theorem may be correct while its informal interpretation is too strong.
-Some of these doubts are addressed by permanent documentation
-rules rather than additional proofs.
+Concerns addressed by permanent documentation rules
+rather than additional proofs are recorded as standing rules in
+[DECISIONS.md](./DECISIONS.md).
 
-### UC-001. (STANDING RULES) Classifications and Identity Relations
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might read a difference between classifications as a difference between identity relations.
-
-#### Current Knowledge
-
-A difference between classifications does not by itself establish a difference between the identity relations they generate.
-The converse needs its own justification.
-Two profile pairs have identical preserving sets and generate the same relation on every shared dynamics.
-
-#### Standing Rules
-
-1. Do not infer identity-relation differences from classification differences alone.
-
-### UC-002. (STANDING RULES) Inapplicable Cases
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might read an identity-ignoring value as a persistence criterion.
-
-#### Current Knowledge
-
-A representation that maps inapplicable cases to an identity-ignoring value does not establish a substantive persistence criterion.
-
-#### Standing Rules
-
-1. Keep inapplicable distinct from `ign` when describing a classification.
-
-### UC-003. (STANDING RULES) Carrier Differences
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might read a classification comparison as a comparison across carriers.
-
-#### Current Knowledge
-
-Carrier differences are not represented by differences between classifications or by comparisons on one shared dynamics.
-
-#### Standing Rules
-
-1. Justify carrier-sensitive identity claims separately.
-
-### UC-004. (STANDING RULES) Derived Verdicts Are Conditional
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might read a derived verdict as unconditional.
-
-#### Current Knowledge
-
-Each derived verdict is conditional on its presentation model, identity invariant, admissible steps, and any additional warrants.
-The derivations establish mathematical consequences of the models, not that the selected criteria identify real-world referents.
-
-#### Standing Rules
-
-1. State the model, invariant, steps, and warrants with every derived verdict.
+**None currently identified.**
 
 <!-- markdownlint-enable MD024 -->
