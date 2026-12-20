@@ -1,0 +1,88 @@
+schema = "se-refinery-scenario-1"
+id = "identity-regimes-declared-fork-prospective"
+question = "Prospective: over every continuation the BF declaration permits, do the warrants yield the derived verdicts of Fork.lean, and how does that reading differ from the retrospective one?"
+lean = [
+  "SEIR.DEF.FORK_MODEL",
+  "SEIR.DEF.FORK_NO_WARRANT",
+  "SEIR.THM.FORK_LOCUS_MIX_WITHOUT_WARRANT",
+  "SEIR.THM.FORK_OBJECT_MIX_WITHOUT_WARRANT",
+  "SEIR.THM.FORK_LOCUS_NEU_OF_COLOCATED",
+  "SEIR.THM.FORK_OBJECT_BRK_OF_FRESH",
+  "SEIR.THM.FORK_OBJECT_NEU_OF_SAME",
+]
+problem = "../declared_fork.problem"
+limitations = "Closed carrier of five presentations (one origin and every presentation on the other branch, over two loci and two objects). Steps include reverse steps back to the origin, as in SEIR.DEF.FORK_MODEL. Generation results are the generator's report, not proofs."
+
+[[task]]
+label = "declaration"
+kind = "propagate"
+expected = "consistent"
+
+[[task]]
+label = "no-warrant"
+kind = "generate"
+requires = "declaration"
+solutions = 5
+solution_count = 1
+expected = "success"
+note = "The fork model is determined; locus and object are both mix (SEIR.THM.FORK_LOCUS_MIX_WITHOUT_WARRANT, SEIR.THM.FORK_OBJECT_MIX_WITHOUT_WARRANT)."
+
+[task.values]
+"someLocusKept()" = "true"
+"someLocusMoved()" = "true"
+"someObjKept()" = "true"
+"someObjChanged()" = "true"
+
+[[task]]
+label = "colocated"
+kind = "generate"
+requires = "declaration"
+statements = ["colocatedAssumed()."]
+expected = "success"
+note = "Prediction: locus neu; object still mix, since Colocated says nothing about the object."
+
+[task.values]
+"someLocusKept()" = "true"
+"someLocusMoved()" = "false"
+"someObjKept()" = "true"
+"someObjChanged()" = "true"
+
+[[task]]
+label = "colocated-fresh"
+kind = "generate"
+requires = "declaration"
+statements = ["colocatedAssumed().", "freshObjectAssumed()."]
+expected = "success"
+note = "Fork.lean: Colocated and FreshObject give locus neu, object brk."
+
+[task.values]
+"someLocusMoved()" = "false"
+"someObjKept()" = "false"
+"someObjChanged()" = "true"
+
+[[task]]
+label = "colocated-same"
+kind = "generate"
+requires = "declaration"
+statements = ["colocatedAssumed().", "sameObjectAssumed()."]
+expected = "success"
+note = "Fork.lean: Colocated and SameObject give locus neu, object neu."
+
+[task.values]
+"someLocusMoved()" = "false"
+"someObjKept()" = "true"
+"someObjChanged()" = "false"
+
+[[task]]
+label = "fresh-and-same"
+kind = "generate"
+requires = "declaration"
+statements = ["freshObjectAssumed().", "sameObjectAssumed()."]
+expected = "success"
+note = "Prediction: incompatible warrants leave a fork model with no steps, so there is nothing to judge. Retrospectively the same warrants are unsatisfiable with the recorded step."
+
+[task.values]
+"someLocusKept()" = "false"
+"someLocusMoved()" = "false"
+"someObjKept()" = "false"
+"someObjChanged()" = "false"

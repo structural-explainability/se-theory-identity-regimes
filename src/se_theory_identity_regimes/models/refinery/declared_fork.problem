@@ -1,0 +1,32 @@
+% declared_fork.problem
+%
+% Prospective: what the BF declaration permits, the domain over which
+% Fork.lean's verdicts quantify. Presentations: p (l1, o1, b1) and every
+% presentation on branch b2: c11 (l1, o1), c12 (l1, o2), c21 (l2, o1), c22 (l2, o2).
+% Every pair that changes branch and satisfies the assumed warrants is a step
+% (SEIR.DEF.FORK_MODEL); every other pair is not.
+% Paired with observed_fork.problem.
+
+problem declared_fork.
+import fork.
+
+Loc(l1). Loc(l2).
+Obj(o1). Obj(o2).
+Br(b1). Br(b2).
+Presentation(p). Presentation(c11). Presentation(c12). Presentation(c21). Presentation(c22).
+!exists(Loc::new). !exists(Obj::new). !exists(Br::new).
+!exists(Presentation::new).
+
+locus(p, l1). obj(p, o1). branch(p, b1).
+locus(c11, l1). obj(c11, o1). branch(c11, b2).
+locus(c12, l1). obj(c12, o2). branch(c12, b2).
+locus(c21, l2). obj(c21, o1). branch(c21, b2).
+locus(c22, l2). obj(c22, o2). branch(c22, b2).
+default !locus(*, *). default !obj(*, *). default !branch(*, *).
+
+pred continuation(Presentation x, Presentation y) <-> !sameBranch(x, y), warranted(x, y).
+error missingStep(Presentation x, Presentation y) <-> continuation(x, y), !step(x, y).
+
+default !colocatedAssumed().
+default !freshObjectAssumed().
+default !sameObjectAssumed().

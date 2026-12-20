@@ -1,0 +1,28 @@
+% observed_fork.problem
+%
+% Retrospective: one recorded BF step, p -> q, from branch b1 to branch b2.
+% p is at locus l1 and is object o1. q's locus and object were not recorded.
+% The fork model contains exactly the recorded step; an assumed warrant
+% constrains its unrecorded fields.
+% Paired with declared_fork.problem.
+
+problem observed_fork.
+import fork.
+
+Loc(l1). Loc(l2).
+Obj(o1). Obj(o2).
+Br(b1). Br(b2).
+Presentation(p). Presentation(q).
+!exists(Loc::new). !exists(Obj::new). !exists(Br::new).
+!exists(Presentation::new).
+
+locus(p, l1). obj(p, o1). branch(p, b1).
+branch(q, b2).
+default !branch(*, *).
+
+default !step(*, *).
+step(p, q).
+
+default !colocatedAssumed().
+default !freshObjectAssumed().
+default !sameObjectAssumed().

@@ -11,6 +11,29 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- **Refinery models** (`src/se_theory_identity_regimes/models/refinery/`): the
+  BF fork of `SE.IdentityRegimes.Model.Fork`, read retrospectively (one recorded
+  step, target fields unrecorded) and prospectively (every continuation the
+  declaration permits). Checked by se-formal-model-kit-java 0.2.0 or later;
+  needs Java 25 or later.
+  - **Theoretical finding:** Fork.lean's verdicts quantify over the steps of a
+    fork model, so `mix` means some step keeps an invariant and another breaks it.
+    That is a prospective reading over permitted continuations. For a single
+    recorded step, `mix` is impossible; an unrecorded field makes the verdict
+    unknown (neu or brk), which is a different thing that the verdict vocabulary
+    does not name.
+  - **Computational evidence:** all 16 tasks observed as predicted, with expected
+    outcomes written before the first run. The derived verdicts of Fork.lean
+    (no warrant mix/mix; Colocated and FreshObject neu/brk; Colocated and
+    SameObject neu/neu) are reproduced; Colocated alone leaves the object mix;
+    incompatible warrants are unsatisfiable with a recorded step but only empty
+    the declared fork model. Bounded evidence on small closed carriers.
+  - **Consequence:** reading a no-warrant `mix` as "unknown" would conflate
+    heterogeneity across continuations with missing evidence about one;
+    recorded as an open question.
+
 ---
 
 ## [0.8.0] - 2026-12-19

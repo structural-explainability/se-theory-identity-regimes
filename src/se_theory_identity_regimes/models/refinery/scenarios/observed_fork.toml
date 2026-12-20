@@ -1,0 +1,118 @@
+schema = "se-refinery-scenario-1"
+id = "identity-regimes-observed-fork-retrospective"
+question = "Retrospective: for one recorded BF step whose target fields were not recorded, which locus and object verdicts are possible, and can the verdict be mix?"
+lean = [
+  "SEIR.DEF.FORK_MODEL",
+  "SEIR.DEF.FORK_COLOCATED",
+  "SEIR.DEF.FORK_FRESH_OBJECT",
+  "SEIR.DEF.FORK_SAME_OBJECT",
+  "SEIR.THM.FORK_LOCUS_NEU_OF_COLOCATED",
+  "SEIR.THM.FORK_OBJECT_BRK_OF_FRESH",
+  "SEIR.THM.FORK_OBJECT_NEU_OF_SAME",
+]
+problem = "../observed_fork.problem"
+limitations = "Closed carrier: two loci, two objects, two branches, one recorded step. Verdicts are read on completions of the unrecorded fields. Generation results are the generator's report, not proofs."
+
+[[task]]
+label = "record"
+kind = "propagate"
+expected = "consistent"
+
+[task.values]
+"someLocusKept()" = "unknown"
+"someLocusMoved()" = "unknown"
+"someObjKept()" = "unknown"
+"someObjChanged()" = "unknown"
+
+[[task]]
+label = "some-completion"
+kind = "generate"
+requires = "record"
+expected = "success"
+
+[[task]]
+label = "locus-mix"
+kind = "generate"
+requires = "some-completion"
+statements = [
+  "error locusNotKept() <-> !someLocusKept().",
+  "error locusNotMoved() <-> !someLocusMoved().",
+]
+expected = "unsatisfiable"
+note = "One step cannot both keep and move the locus: a single recorded step never has verdict mix."
+
+[[task]]
+label = "q-at-l1"
+kind = "generate"
+requires = "some-completion"
+statements = ["locus(q, l1)."]
+expected = "success"
+
+[task.values]
+"someLocusKept()" = "true"
+"someLocusMoved()" = "false"
+
+[[task]]
+label = "q-at-l2"
+kind = "generate"
+requires = "some-completion"
+statements = ["locus(q, l2)."]
+expected = "success"
+note = "With q-at-l1: without a warrant the locus verdict is neu or brk, not yet known; never mix."
+
+[task.values]
+"someLocusKept()" = "false"
+"someLocusMoved()" = "true"
+
+[[task]]
+label = "colocated"
+kind = "generate"
+requires = "some-completion"
+statements = ["colocatedAssumed()."]
+expected = "success"
+note = "SEIR.THM.FORK_LOCUS_NEU_OF_COLOCATED."
+
+[task.values]
+"someLocusKept()" = "true"
+"someLocusMoved()" = "false"
+
+[[task]]
+label = "fresh-object"
+kind = "generate"
+requires = "some-completion"
+statements = ["freshObjectAssumed()."]
+expected = "success"
+note = "SEIR.THM.FORK_OBJECT_BRK_OF_FRESH."
+
+[task.values]
+"someObjKept()" = "false"
+"someObjChanged()" = "true"
+
+[[task]]
+label = "same-object"
+kind = "generate"
+requires = "some-completion"
+statements = ["sameObjectAssumed()."]
+expected = "success"
+note = "SEIR.THM.FORK_OBJECT_NEU_OF_SAME."
+
+[task.values]
+"someObjKept()" = "true"
+"someObjChanged()" = "false"
+
+[[task]]
+label = "fresh-and-same"
+kind = "generate"
+requires = "some-completion"
+statements = ["freshObjectAssumed().", "sameObjectAssumed()."]
+expected = "unsatisfiable"
+note = "The recorded step cannot satisfy both warrants."
+
+[[task]]
+label = "all-completions"
+kind = "generate"
+requires = "some-completion"
+solutions = 10
+solution_count = 4
+expected = "success"
+note = "q's locus in {l1, l2} times q's object in {o1, o2}."

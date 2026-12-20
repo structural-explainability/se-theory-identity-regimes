@@ -1,0 +1,68 @@
+% fork.refinery
+%
+% Shared Refinery module: the BF split on plain referents
+% (SE.IdentityRegimes.Model.Fork), with verdicts for the locus and object bases.
+%
+% Lean definitions and theorems (reference/):
+%   SEIR.DEF.FORK_PRESENTATION, SEIR.DEF.FORK_MODEL, SEIR.DEF.FORK_NO_WARRANT,
+%   SEIR.DEF.FORK_COLOCATED, SEIR.DEF.FORK_FRESH_OBJECT, SEIR.DEF.FORK_SAME_OBJECT,
+%   SEIR.DEF.FORK_LOCUS_BASIS, SEIR.DEF.FORK_OBJECT_BASIS,
+%   SEIR.THM.FORK_LOCUS_NEU_OF_COLOCATED, SEIR.THM.FORK_OBJECT_BRK_OF_FRESH,
+%   SEIR.THM.FORK_OBJECT_NEU_OF_SAME, SEIR.THM.FORK_LOCUS_MIX_WITHOUT_WARRANT,
+%   SEIR.THM.FORK_OBJECT_MIX_WITHOUT_WARRANT
+%
+% Interpretation:
+%   Presentation  a plain-referent presentation with fields locus, obj, branch.
+%   step          a step of the fork model: it changes branch and satisfies
+%                 every warrant assumed (SEIR.DEF.FORK_MODEL with W the
+%                 conjunction of the assumed warrants; none assumed is NoWarrant).
+%   colocatedAssumed(), freshObjectAssumed(), sameObjectAssumed()
+%                 which warrants are assumed; each problem closes them by default.
+%   locusKept / locusMoved, objKept / objChanged
+%                 whether a step keeps the invariant of the locus or object basis.
+%   Verdict of a basis over the steps in a model (Fork.lean header):
+%                 neu  some step keeps it and none breaks it,
+%                 brk  some step breaks it and none keeps it,
+%                 mix  some step keeps it and some step breaks it.
+%
+% Lean source is authoritative. This file does not model InvariantBasis in general.
+
+module fork.
+
+class Loc.
+class Obj.
+class Br.
+
+class Presentation {
+    Loc[1] locus
+    Obj[1] obj
+    Br[1] branch
+}
+
+pred sameBranch(Presentation x, Presentation y) <-> branch(x, b), branch(y, b).
+pred sameLocus(Presentation x, Presentation y) <-> locus(x, l), locus(y, l).
+pred sameObj(Presentation x, Presentation y) <-> obj(x, o), obj(y, o).
+
+pred colocatedAssumed().
+pred freshObjectAssumed().
+pred sameObjectAssumed().
+
+pred breaksColocated(Presentation x, Presentation y) <-> colocatedAssumed(), !sameLocus(x, y).
+pred breaksFreshObject(Presentation x, Presentation y) <-> freshObjectAssumed(), sameObj(x, y).
+pred breaksSameObject(Presentation x, Presentation y) <-> sameObjectAssumed(), !sameObj(x, y).
+pred warranted(Presentation x, Presentation y) <->
+    !breaksColocated(x, y), !breaksFreshObject(x, y), !breaksSameObject(x, y).
+
+pred step(Presentation x, Presentation y).
+error stepKeepsBranch(Presentation x, Presentation y) <-> step(x, y), sameBranch(x, y).
+error unwarrantedStep(Presentation x, Presentation y) <-> step(x, y), !warranted(x, y).
+
+pred locusKept(Presentation x, Presentation y) <-> step(x, y), sameLocus(x, y).
+pred locusMoved(Presentation x, Presentation y) <-> step(x, y), !sameLocus(x, y).
+pred objKept(Presentation x, Presentation y) <-> step(x, y), sameObj(x, y).
+pred objChanged(Presentation x, Presentation y) <-> step(x, y), !sameObj(x, y).
+
+pred someLocusKept() <-> locusKept(x, y).
+pred someLocusMoved() <-> locusMoved(x, y).
+pred someObjKept() <-> objKept(x, y).
+pred someObjChanged() <-> objChanged(x, y).
