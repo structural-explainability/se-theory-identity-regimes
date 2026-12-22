@@ -62,7 +62,7 @@ of the related theories:
 - [Identity Regimes](vocabulary-identity-regimes.md) — identity criteria,
   transformation classifications, and regime profiles.
 - [Persistence](vocabulary-persistence.md) — applicability, continuation
-  licences, identity commitments, and induced relations.
+  licenses, identity commitments, and induced relations.
 - [Transformation](vocabulary-transformation.md) — structural operators,
   effect semantics, and their relationship to identity classifications.
 

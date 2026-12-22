@@ -2,75 +2,113 @@
 
 <#
 ============================================================
-sit.ps1 (ALL-PY-REPOS) - Get Situated
+sit.ps1 (ALL-PY-SRC-REPOS)
 ============================================================
-Updated: 2026-10-11
+Updated: 2026-12-06
+FOR: Windows PowerShell. On macOS or Linux, use sit.sh instead.
 
-WHAT: A PowerShell script that sets up, updates, and checks the
-      project's Python development environment.
-      PowerShell scripts use the .ps1 file extension.
+WHAT: Gets a project situated in one command: installs Python,
+      updates and syncs dependencies, runs Git hooks, type checks,
+      runs tests, and builds the docs.
 
-WHEN: Use when setting up a project or updating its development tools.
-      Running the script is optional.
+HOW: 1. Open the project folder in VS Code.
+        Use one VS Code window per project.
+        Check: the Explorer (left side) shows sit.ps1 at the top level,
+        not inside another folder. If not, choose File > Open Folder
+        and select the folder that contains sit.ps1.
+     2. Open a terminal: in the VS Code menu, choose Terminal > New Terminal.
+        It opens in the project folder and uses PowerShell.
+     3. Paste this command and press Enter:
 
-WHY: Professional projects use consistent tools and automated checks
-     to help ensure they work reliably across different computers.
-     This script provides a repeatable way to prepare the environment,
-     update dependencies, run Git hooks, and build documentation.
+        .\sit.ps1
 
-POWERSHELL: PowerShell is a command shell and scripting language.
-            Windows includes Windows PowerShell 5.1.
-            The newer PowerShell (pwsh) is free and cross-platform.
-            Windows, macOS, and Linux users can install pwsh.
+     If Windows says running scripts is disabled, paste this,
+     press Enter, then run the command above again:
 
-HOW: Open a PowerShell terminal in the project root and run:
+        Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
-     .\sit.ps1
+     This allows scripts in this terminal window only.
 
-TOOLS: uv manages Python versions and project dependencies.
-       prek runs automated Git hooks.
-       Zensical builds the project documentation website.
-
-SKILLS: PowerShell, scripting, Python environments, uv,
-        dependency management, Git hooks, project automation,
-        and documentation builds.
-
-OBS: Some commands update project files or delete generated files.
-     Review changes before committing them to Git.
+OBS: Updates dependency and hook versions, then stages changes
+     with git add . Review all changes before committing.
+OBS: Skips tests or docs with a note if tests/ or zensical.toml is missing.
 ============================================================
 #>
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-# ============================================================
-# A) PYTHON ENVIRONMENT
-# Clean, update, install, synchronize, and audit dependencies.
-# ============================================================
+# WHY: Stop on the first required step that fails.
+function Invoke-Step {
+    param([scriptblock]$Cmd)
+    & $Cmd
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "FAILED (exit $LASTEXITCODE): $Cmd" -ForegroundColor Red
+        exit $LASTEXITCODE
+    }
+}
 
-# uvx pup-clean --delete
-# uv self update
-# uv python install
-uv lock --upgrade
-uv sync
-uv audit
+# WHY: Report a problem without stopping the remaining steps.
+function Invoke-ReportOnly {
+    param([scriptblock]$Cmd, [string]$Note)
+    & $Cmd
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "NOTE: $Note" -ForegroundColor Yellow
+    }
+}
 
-# ============================================================
-# B) GIT HOOKS
-# Install, update, and run automated project checks.
-# ============================================================
+function Write-Skip {
+    param([string]$Message)
+    Write-Host "SKIPPED: $Message" -ForegroundColor Yellow
+}
 
-uvx prek install --force
-uvx prek update
-git add -A
+# === Environment ===
+Invoke-Step { uv python install }
+Invoke-Step { uv lock --upgrade }
+Invoke-Step { uv sync }
+Invoke-ReportOnly { uv audit } "uv audit reported a dependency issue (see above). Continuing; update dependencies when a fix is available."
+
+# === Git hooks ===
+Invoke-Step { uvx prek install --force }
+Invoke-Step { uvx prek update }
+
+# run git hooks (first pass may correct files)
+Invoke-Step { git add . }
 uvx prek run --all-files
-uvx prek run --all-files
 
-# ============================================================
-# C) DOCUMENTATION
-# Build the professional project documentation website.
-# ============================================================
+# stage corrections and require a successful second pass
+Invoke-Step { git add . }
+Invoke-Step { uvx prek run --all-files }
 
-uv run python -m zensical build
+# === Type check ===
+Invoke-ReportOnly { uv run ty check } "ty found type issues (see above). Continuing; fix them when you can."
 
-Write-Host "All commands executed successfully."
+# === Tests ===
+$testFiles = @()
+if (Test-Path -LiteralPath "tests" -PathType Container) {
+    $testFiles = @(Get-ChildItem -Path "tests" -Recurse -File -Include "test_*.py", "*_test.py")
+}
+if ($testFiles.Count -eq 0) {
+    Write-Skip "To run tests, add a tests/ folder to the project root with at least one test file, such as tests/test_example.py."
+}
+else {
+    uv run python -m pytest
+    if ($LASTEXITCODE -eq 5) {
+        # OBS: pytest exit code 5 means no tests were collected.
+        Write-Skip "pytest found no tests. Add at least one function named test_... to a file in tests/."
+    }
+    elseif ($LASTEXITCODE -ne 0) {
+        Write-Host "FAILED (exit $LASTEXITCODE): tests did not pass. Read the pytest output above." -ForegroundColor Red
+        exit $LASTEXITCODE
+    }
+}
+
+# === Docs ===
+if (Test-Path -LiteralPath "zensical.toml" -PathType Leaf) {
+    Invoke-Step { uv run python -m zensical build }
+}
+else {
+    Write-Skip "To build docs, add zensical.toml to the project root folder."
+}
+
+Write-Host "Done. Review all changes before committing and pushing." -ForegroundColor Green

@@ -1,12 +1,14 @@
-# generate_matrix.py
-#
-# Generates the matrix block of discriminating_transformations.als from the
-# Lean source (SE/IdentityRegimes/Transform/Core.lean), so the Alloy data cannot
-# drift by hand-copying. Run from the repository root:
-#
-#   uv run python src/se_theory_identity_regimes/models/alloy/generate_matrix.py
-import re
+"""generate_matrix.py
+
+Generates the matrix block of discriminating_transformations.als from the
+Lean source (SE/IdentityRegimes/Transform/Core.lean), so the Alloy data cannot
+drift by hand-copying. Run from the repository root:
+
+  uv run python src/se_theory_identity_regimes/models/alloy/generate_matrix.py
+"""
+
 from pathlib import Path
+import re
 
 src = Path("SE/IdentityRegimes/Transform/Core.lean").read_text(encoding="utf-8")
 

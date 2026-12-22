@@ -27,17 +27,17 @@ any supported field.
 These classifications should not be treated as interchangeable
 without verifying their underlying semantics.
 
-## Continuation Licences
+## Continuation Licenses
 
-A licence specifies which individual transformation steps count as
+A license specifies which individual transformation steps count as
 continuations.
 The same operator can receive different continuation judgments
 on different steps.
 
-Operator-level classifications express licences only
+Operator-level classifications express licenses only
 where the required operator-level uniformity holds.
 
-A preserving classification does not itself establish a continuation licence.
+A preserving classification does not itself establish a continuation license.
 `Classification.WellFormed` requires every declared persistence transformation
 to be classified as preserving, but does not require every preserving
 transformation to be licensed.

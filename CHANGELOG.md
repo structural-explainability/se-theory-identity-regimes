@@ -34,6 +34,13 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
     heterogeneity across continuations with missing evidence about one;
     recorded as an open question.
 
+### Changed
+
+- Depends on se-theory-persistence `v0.8.0` (was `v0.7.0`) and uses its renamed
+  `Classification.IsIdentityPreserving` and `identityRel_eq_of_isIdentityPreserving_iff`.
+  This repository's own Lean names, theorem statements up to those renames, and citation IDs are unchanged.
+- Documentation spells the Persistence term `License`, as Persistence `v0.8.0` does.
+
 ---
 
 ## [0.8.0] - 2026-12-19

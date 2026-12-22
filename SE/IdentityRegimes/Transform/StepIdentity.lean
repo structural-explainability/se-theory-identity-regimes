@@ -180,7 +180,7 @@ def toDynamics : Dynamics T C :=
 for any classification that marks as preserving only families all of whose steps
 preserve the invariant. -/
 theorem identityRel_le_stepIdentity (c : Classification T)
-    (hc : ∀ f, c.IsPrs f → ∀ x y, M.step f x y → b.inv x = b.inv y)
+    (hc : ∀ f, c.IsIdentityPreserving f → ∀ x y, M.step f x y → b.inv x = b.inv y)
     {x y : C} (h : c.identityRel M.toDynamics x y) :
     M.StepIdentity b (fun _ => True) x y := by
   refine Generated.mono ?_ h
@@ -192,7 +192,7 @@ theorem identityRel_le_stepIdentity (c : Classification T)
 and `c` marks exactly the preserving families, the step-level and
 family-level identity relations coincide. -/
 theorem stepIdentity_eq_identityRel_of_uniform (c : Classification T)
-    (hc : ∀ f, c.IsPrs f ↔ ∀ x y, M.step f x y → b.inv x = b.inv y)
+    (hc : ∀ f, c.IsIdentityPreserving f ↔ ∀ x y, M.step f x y → b.inv x = b.inv y)
     (huni : ∀ f, (∀ x y, M.step f x y → b.inv x = b.inv y) ∨
       (∀ x y, M.step f x y → b.inv x ≠ b.inv y)) :
     M.StepIdentity b (fun _ => True) = c.identityRel M.toDynamics := by

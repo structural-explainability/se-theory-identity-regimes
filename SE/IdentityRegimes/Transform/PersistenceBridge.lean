@@ -85,7 +85,7 @@ theorem persistenceClassification_applicable_iff (p : Regime) (t : Transformatio
 -- RR.DEFINES: SEIR.THM.PERSISTENCE_CLASSIFICATION_IS_PRS_IFF
 /-- Persistence preservation coincides with PRS in the matrix. -/
 theorem persistenceClassification_isPrs_iff (p : Regime) (t : Transformation) :
-    (persistenceClassification p).IsPrs t ↔ classificationMatrix p t = .prs := by
+    (persistenceClassification p).IsIdentityPreserving t ↔ classificationMatrix p t = .prs := by
   cases p <;> cases t <;> decide
 
 -- RR.DEFINES: SEIR.THM.PERSISTENCE_CLASSIFICATION_COARSE
@@ -132,7 +132,7 @@ theorem identityRel_OBL_eq_NOR_C {C : Type}
     (d : SE.Persistence.Dynamics Transformation C) :
     (persistenceClassification .OBL).identityRel d =
       (persistenceClassification .NOR_C).identityRel d :=
-  SE.Persistence.Classification.identityRel_eq_of_prs_iff d fun t =>
+  SE.Persistence.Classification.identityRel_eq_of_isIdentityPreserving_iff d fun t =>
     (persistenceClassification_isPrs_iff .OBL t).trans
       ((matrix_prs_iff_OBL_NOR_C t).trans
         (persistenceClassification_isPrs_iff .NOR_C t).symm)
@@ -143,7 +143,7 @@ theorem identityRel_CTX_S_eq_NOR_S {C : Type}
     (d : SE.Persistence.Dynamics Transformation C) :
     (persistenceClassification .CTX_S).identityRel d =
       (persistenceClassification .NOR_S).identityRel d :=
-  SE.Persistence.Classification.identityRel_eq_of_prs_iff d fun t =>
+  SE.Persistence.Classification.identityRel_eq_of_isIdentityPreserving_iff d fun t =>
     (persistenceClassification_isPrs_iff .CTX_S t).trans
       ((matrix_prs_iff_CTX_S_NOR_S t).trans
         (persistenceClassification_isPrs_iff .NOR_S t).symm)
