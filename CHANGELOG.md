@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.9.0] - 2026-12-22
+
 ### Added
 
 - **Refinery models** (`src/se_theory_identity_regimes/models/refinery/`): the
@@ -802,7 +806,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-theory-identity-regimes/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-theory-identity-regimes/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/structural-explainability/se-theory-identity-regimes/releases/tag/v0.9.0
 [0.8.0]: https://github.com/structural-explainability/se-theory-identity-regimes/releases/tag/v0.8.0
 [0.7.1]: https://github.com/structural-explainability/se-theory-identity-regimes/releases/tag/v0.7.1
 [0.7.0]: https://github.com/structural-explainability/se-theory-identity-regimes/releases/tag/v0.7.0
