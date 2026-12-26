@@ -9,6 +9,7 @@ Lean source files under `SE/` are authoritative for formal definitions,
 predicates, assumptions, theorems, and proof obligations.
 
 - [Lean API Reference](https://structural-explainability.github.io/se-theory-identity-regimes/lean/)
+- [Leanguish Readings](https://structural-explainability.github.io/se-theory-identity-regimes/leanguish/)
 - [GitHub Repository](https://github.com/structural-explainability/se-theory-identity-regimes)
 - [Citation Metadata](https://github.com/structural-explainability/se-theory-identity-regimes/blob/main/CITATION.cff)
 - [Research Doubts and Open Questions](https://github.com/structural-explainability/se-theory-identity-regimes/blob/main/DOUBTS.md)
