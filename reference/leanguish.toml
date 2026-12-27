@@ -1,0 +1,53 @@
+# ============================================================
+# reference/leanguish.toml
+# ============================================================
+# Introduction and starting points for the Leanguish pages.
+#
+# WHY: Say what motivates this repository and which names to read first.
+# REQ: Names MUST be full Lean names that the reference tables list.
+# OBS: Descriptions, readings, and dependencies come from their own sources.
+#      Do not repeat them here.
+# OBS: This file is optional, and so is each entry.
+
+schema = "se-leanguish"
+schema_version = "0.1.0"
+
+# === Introduction ===
+
+[overview]
+# Plain text. A blank line starts a new paragraph.
+introduction = """
+The criteria used to determine identity can differ according to what is
+being identified. A software upgrade may preserve the identity of a software
+product while introducing a different released version and executable
+artifact.
+
+Identity Regime theory investigates candidate criteria of identity and how
+transformations are classified relative to those criteria. Most of the
+classifications are proposed as inputs, and a small number are derived from
+explicit models. The theory examines when different criteria produce
+distinct identity relationships and when apparently different criteria
+produce equivalent results.
+"""
+
+# === Reading Order ===
+
+[reading]
+# A few names to read first, in order.
+start = [
+    "SE.IdentityRegimes.Regime",
+    "SE.IdentityRegimes.Transformation",
+    "SE.IdentityRegimes.classificationMatrix",
+    "SE.IdentityRegimes.NonCollapsing",
+    "SE.IdentityRegimes.noncollapse_of_distinct_regime",
+    "SE.IdentityRegimes.rowDistinct_but_identityCollapsed_OBL_NOR_C",
+]
+
+# Other names that deserve emphasis.
+highlight = [
+    "SE.IdentityRegimes.InvariantBasis",
+    "SE.IdentityRegimes.EffectModel",
+    "SE.IdentityRegimes.EffectModel.HasVerdict",
+    "SE.IdentityRegimes.EffectModel.collapse_iff_stepAgree",
+    "SE.IdentityRegimes.derived_agrees_on_breaking",
+]
