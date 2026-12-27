@@ -18,6 +18,11 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Introduction and recommended starting points for the Leanguish pages,
   in `reference/leanguish.toml`.
 
+### Changed
+
+- Uses Neutral Substrate v0.14.0 and Persistence v0.10.0.
+  The dependency registry now lists these versions.
+
 ---
 
 ## [0.9.0] - 2026-12-22

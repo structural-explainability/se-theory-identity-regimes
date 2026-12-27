@@ -33,12 +33,12 @@ testDriver = "SETest"
 # Retain until refactor is verified.
 name = "se-theory-neutral-substrate"
 git = "https://github.com/structural-explainability/se-theory-neutral-substrate"
-rev = "v0.13.0"
+rev = "v0.14.0"
 
 [[require]]
 name = "se-theory-persistence"
 git = "https://github.com/structural-explainability/se-theory-persistence"
-rev = "v0.8.0"
+rev = "v0.10.0"
 
 # ============================================================
 # === PUBLIC LIBRARY ===
