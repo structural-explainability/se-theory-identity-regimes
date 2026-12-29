@@ -13,7 +13,7 @@
 # ============================================================
 
 name = "se-theory-identity-regimes"
-version = "0.10.0" # CUSTOM: Sets the current release version
+version = "0.11.0" # CUSTOM: Sets the current release version
 license = "Apache-2.0"
 
 # ============================================================
@@ -33,12 +33,12 @@ testDriver = "SETest"
 # Retain until refactor is verified.
 name = "se-theory-neutral-substrate"
 git = "https://github.com/structural-explainability/se-theory-neutral-substrate"
-rev = "v0.14.0"
+rev = "v0.15.0"
 
 [[require]]
 name = "se-theory-persistence"
 git = "https://github.com/structural-explainability/se-theory-persistence"
-rev = "v0.10.0"
+rev = "v0.11.0"
 
 # ============================================================
 # === PUBLIC LIBRARY ===
